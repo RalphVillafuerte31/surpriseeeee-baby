@@ -1,0 +1,741 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Pretty Girl ♡</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5dfe1, #e8c9ce, #f7e8e2);
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+    overflow-x: hidden;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #d88b9b;
+    opacity: 0.6;
+    animation: float 8s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: 0.6; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* OPENING PAGE */
+
+.intro {
+    animation: appear 1s ease forwards;
+}
+
+.intro h1 {
+    color: #895d65;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.intro p {
+    color: #986d75;
+    margin-bottom: 35px;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.envelope {
+    font-size: 110px;
+    cursor: pointer;
+    transition: 0.4s;
+    display: inline-block;
+    animation: bounce 2s infinite;
+}
+
+.envelope:hover {
+    transform: scale(1.12);
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.open-btn {
+    margin-top: 25px;
+    padding: 13px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #ad727d;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: Georgia, serif;
+}
+
+.open-btn:hover {
+    background: #925a66;
+    transform: scale(1.05);
+}
+
+/* GENERAL ANIMATION */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* LETTER PAGE */
+
+.letter-container {
+    display: none;
+    width: 100%;
+    animation: appear 1s ease forwards;
+}
+
+.paper {
+    background:
+        repeating-linear-gradient(
+            transparent,
+            transparent 34px,
+            rgba(170, 140, 115, 0.13) 35px
+        ),
+        #fffaf0;
+
+    padding: 45px 30px;
+    width: 100%;
+    max-height: 75vh;
+    overflow-y: auto;
+    border: 1px solid #e5d6bd;
+    border-radius: 4px;
+    box-shadow:
+        0 15px 40px rgba(100, 60, 60, 0.18),
+        inset 0 0 30px rgba(180, 150, 110, 0.08);
+    text-align: left;
+    position: relative;
+}
+
+.paper::before {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(190, 120, 120, 0.25);
+}
+
+.paper-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.paper-header .small-title {
+    color: #b58b7a;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.paper-header h2 {
+    color: #815b51;
+    font-size: 29px;
+    font-weight: normal;
+    font-style: italic;
+}
+
+.paper-header .date {
+    color: #b29b84;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.letter-content {
+    color: #66554a;
+    font-size: 15px;
+    line-height: 35px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.signature {
+    margin-top: 35px;
+    text-align: right;
+    color: #986d75;
+    font-style: italic;
+    font-size: 18px;
+}
+
+.bottom-heart {
+    text-align: center;
+    color: #c17d88;
+    margin-top: 30px;
+    font-size: 20px;
+}
+
+/* BUTTONS */
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.close-btn,
+.next-btn,
+.back-btn {
+    padding: 12px 24px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.close-btn {
+    background: transparent;
+    color: #986d75;
+    border: 1px solid #b9858d;
+}
+
+.close-btn:hover {
+    background: #ad727d;
+    color: white;
+}
+
+.next-btn {
+    background: #ad727d;
+    color: white;
+    border: 1px solid #ad727d;
+}
+
+.next-btn:hover {
+    background: #925a66;
+    transform: translateY(-2px);
+}
+
+/* BOUQUET PAGE */
+
+.bouquet-page {
+    display: none;
+    animation: appear 1s ease forwards;
+    width: 100%;
+}
+
+.bouquet-paper {
+    background: linear-gradient(145deg, #fffaf0, #fff0ee);
+    padding: 35px 25px;
+    border: 1px solid #e5d6bd;
+    border-radius: 8px;
+    box-shadow: 0 15px 40px rgba(100, 60, 60, 0.18);
+}
+
+.bouquet-header {
+    color: #895d65;
+    margin-bottom: 15px;
+}
+
+.bouquet-header h1 {
+    font-size: 28px;
+    font-weight: normal;
+    font-style: italic;
+    margin-bottom: 12px;
+}
+
+.bouquet-header p {
+    color: #986d75;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* REAL BOUQUET PHOTO */
+
+.bouquet-photo {
+    margin: 25px auto;
+    max-width: 450px;
+    background: rgba(255, 255, 255, 0.7);
+    padding: 12px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(100, 60, 60, 0.15);
+}
+
+.bouquet-photo img {
+    display: block;
+    width: 100%;
+    max-height: 500px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.photo-caption {
+    color: #986d75;
+    font-size: 13px;
+    font-style: italic;
+    margin-top: 12px;
+}
+
+/* FLOWER DESCRIPTIONS */
+
+.flower-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.flower-card {
+    background: rgba(255, 255, 255, 0.75);
+    padding: 18px 8px;
+    border-radius: 12px;
+    border: 1px solid #efdadd;
+    transition: 0.3s;
+}
+
+.flower-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(100, 60, 60, 0.12);
+}
+
+.flower-card .flower-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.flower-card h3 {
+    color: #895d65;
+    font-size: 15px;
+    font-weight: normal;
+    margin-bottom: 8px;
+}
+
+.flower-card p {
+    color: #a47b82;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* FINAL BOUQUET MESSAGE */
+
+.bouquet-message {
+    color: #805e5b;
+    font-size: 15px;
+    line-height: 2;
+    margin-top: 25px;
+}
+
+.bouquet-message p {
+    margin-bottom: 10px;
+}
+
+.bouquet-message .final-message {
+    color: #ad727d;
+    font-style: italic;
+    font-size: 18px;
+    margin-top: 18px;
+}
+
+.back-btn {
+    margin-top: 25px;
+    background: transparent;
+    border: 1px solid #b9858d;
+    color: #986d75;
+}
+
+.back-btn:hover {
+    background: #ad727d;
+    color: white;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 480px) {
+    .paper {
+        padding: 35px 25px;
+        max-height: 78vh;
+    }
+
+    .paper-header h2 {
+        font-size: 25px;
+    }
+
+    .letter-content {
+        font-size: 14px;
+        line-height: 32px;
+    }
+
+    .flower-cards {
+        gap: 7px;
+    }
+
+    .flower-card {
+        padding: 14px 5px;
+    }
+
+    .flower-card h3 {
+        font-size: 13px;
+    }
+
+    .flower-card p {
+        font-size: 11px;
+    }
+
+    .flower-card .flower-icon {
+        font-size: 27px;
+    }
+
+    .bouquet-header h1 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- PAGE 1: OPENING SCREEN -->
+
+    <div class="intro" id="intro">
+
+        <h1>Hi, Mahal ko. you ready? 😁</h1>
+
+        <p>
+            can't wait to see your reaction once you open this, mahal.
+        </p>
+
+        <div class="envelope" onclick="openLetter()">
+            💌
+        </div>
+
+        <br>
+
+        <button class="open-btn" onclick="openLetter()">
+            Click this, baby!
+        </button>
+
+    </div>
+
+
+    <!-- PAGE 2: BIRTHDAY LETTER -->
+
+    <div class="letter-container" id="letterContainer">
+
+        <div class="paper">
+
+            <div class="paper-header">
+
+                <div class="small-title">
+                    A LETTER FROM THE HEART
+                </div>
+
+                <h2>To My Pretty Baby</h2>
+
+                <div class="date">
+                    December 26, 2026 ♡
+                </div>
+
+            </div>
+
+            <div class="letter-content"> Dear Mahal,
+                
+helloooo, my pretty baby!! HAPPY BIRTHDAY, BABYYY!!
+
+I still can't believe how lucky I am to have someone like you in my life. I'm so grateful po, sobraaaa, for every love, laughter, inis, at asaran na nagawa natin HAHAHAHAHAH. i hope you know how much happiness you bring into my life just by being yourself. i love how we can be ourselves with each other, how we can laugh at the simplest things, how we tease each other, and how you always find a way to make me smile kahit minsan simpleng bagay lang. you make my ordinary days feel a little more special, and i'm genuinely thankful that i got to meet someone like you. 😁
+
+I want you to know that i'm always here for you, cheering you on and supporting you in everything you want to do. i'll always be your number one biggest fan, mahal! i hope you never doubt yourself because i'll always believe in you, even on days when you find it hard to believe in yourself. i know that i'm not your boyfriend yet, but i hope you already know how serious i am about you and about what we're building together. i'm not your boyfriend yet, but i can assure you that you're safe here with me. your feelings are safe with me, your thoughts are safe with me, and you never have to pretend to be someone else just to be loved by me. i'll take care of you po, kahit na sa ngayon, ang kaya ko lang gawin is pagsabihan ka through my cellphone HAHAHAHAHA. i wish i could be there beside you, especially on days like this, to celebrate with you and make you feel how special you are. but please know that distance will never stop me from showing you how much you mean to me. hindi man ako palaging nasa tabi mo, but i'll always make sure that you never have to question whether someone is rooting for you. because i am, always. 
+
+and now, here's my third paragraph na HAHAHAHAHAHA. haba na mahal, pero please bear with me kasi birthday mo naman! i just want to remind you that mahal na mahal kita, Kei. palagi mong tatandaan 'yan ha? hindi lang basta sa salita, i'll keep showing you through my actions how much i love you and how important you are to me. i really want us to work, but not just work, i want it to be YOU. ayoko na ng iba, mahal ko. ikaw lang ang gusto ko, and i genuinely want to make it with you. i know marami pa tayong pagdadaanan, hindi naman palaging magiging madali ang lahat, pero i want to face those things with you. i want to learn more about you, understand you better, grow with you, and create more memories with you. i don't expect everything to be perfect, because i know we're both still learning, but i hope we continue choosing to understand each other even on difficult days. i want to be someone who adds peace, happiness, and comfort to your life. someone you can always count on, someone who listens, and someone who never makes you feel like you're too much. i want to experience more birthdays with you, more random conversations, more laughter, more asaran, and all the little things in between. and hopefully, someday, i won't have to say that i'm not your boyfriend yet hehehe
+
+ayun lang muna, mahal ko! HAPPY BIRTHDAY ULITTT!! HAHAHAHAHA grabe, laki na ng baby ko na 'yan, pero baby ko pa rin 'yan siyempre. i hope today gives you countless reasons to smile and reminds you how loved and appreciated you are. you deserve all the happiness in this world, Kei, and i hope life becomes kinder to you in every way. i hope you achieve all the things you've been dreaming of, and i hope you never lose that beautiful spark in you. enjoy your day po, ha? don't forget to take care of yourself and enjoy every moment. i may not be there physically to celebrate with you, but please know that someone here is extremely happy that you were born.
+
+I loveee youuu so much, mahal ko! palagi kang ngumiti, ha? ang ganda mo kapag nakangiti ka, bagay na bagay sa'yo, kaya palagi kitang pinapangiti eh. HAHAHAHAHA and even on days when you don't feel like smiling, i hope you remember that you don't have to be happy all the time to deserve love and care. i'll appreciate you in every version of yourself.
+
+once again, happy birthday to my pretty girl, my favorite person to annoy, and someone i genuinely want to spend more beautiful moments with. thank you for existing, Kei. i'm so happy that it's you. always remember that you're special, you're appreciated, and you're loved more than you know.
+
+I LOVE YOU SO MUCHHH, BEBE!! HAPPY BIRTHDAYYYYY!!</div>
+
+            <div class="signature">
+                - Renz ♡
+            </div>
+
+            <div class="bottom-heart">
+                ♥
+            </div>
+
+        </div>
+
+        <div class="button-group">
+
+            <button class="close-btn" onclick="closeLetter()">
+                Close Letter
+            </button>
+
+            <button class="next-btn" onclick="showBouquet()">
+                There's More... 
+            </button>
+
+        </div>
+
+        <p style="color:#a47b82; font-size:13px; margin-top:15px; font-style:italic;">
+            Wait baby, I have one more surprise for you.
+        </p>
+
+    </div>
+
+
+    <!-- PAGE 3: SURPRISE BOUQUET -->
+
+    <div class="bouquet-page" id="bouquetPage">
+
+        <div class="bouquet-paper">
+
+            <div class="bouquet-header">
+
+                <h1>One More Thing, Mahal</h1>
+
+                <p>
+                    I know I can't hand you these flowers personally right now,
+                    but I wanted to give you something special.
+                </p>
+
+            </div>
+
+            <!-- BOUQUET PHOTO -->
+
+            <div class="bouquet-photo">
+
+                <img
+                    src="https://bloomingails.ph/cdn/shop/files/PeonyLove_2.jpg?v=1768736601&width=533"
+                    alt="Flower bouquet surprise"
+                >
+
+                <p class="photo-caption">
+                    A little bouquet for my pretty baby ♡
+                </p>
+
+            </div>
+
+            <!-- FLOWER DESCRIPTIONS -->
+
+            <div class="flower-cards">
+
+                <div class="flower-card">
+
+                    <div class="flower-icon">𓇢𓆸</div>
+
+                    <h3>Lilies</h3>
+
+                    <p>
+                        For your elegance and the beautiful person that you are.
+                    </p>
+
+                </div>
+
+                <div class="flower-card">
+
+                    <div class="flower-icon">🌸</div>
+
+                    <h3>Carnations</h3>
+
+                    <p>
+                        For my admiration and appreciation for you.
+                    </p>
+
+                </div>
+
+                <div class="flower-card">
+
+                    <div class="flower-icon">🌺</div>
+
+                    <h3>Peonies</h3>
+
+                    <p>
+                        For your happiness and all the beautiful things ahead.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- FINAL MESSAGE -->
+
+            <div class="bouquet-message">
+
+                <p>
+                    If I could, I'd fill your room with flowers
+                    just to see you smile.
+                </p>
+
+                <p>
+                    These flowers may only be digital for now,
+                    but the affection behind them is real.
+                </p>
+
+                <p>
+                    You deserve all the beautiful things this world
+                    has to offer, mahal.
+                </p>
+
+                <p class="final-message">
+                    Happy Birthday, My Pretty Baby!! ♡
+                </p>
+
+                <p style="margin-top:20px; color:#986d75;">
+                    I hope this little surprise made you smile. 😁
+                </p>
+
+            </div>
+
+            <button class="back-btn" onclick="backToLetter()">
+                ← Read My Letter Again
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* OPEN LETTER */
+
+function openLetter() {
+
+    document.getElementById("intro").style.display = "none";
+
+    document.getElementById("letterContainer").style.display = "block";
+
+    document.getElementById("bouquetPage").style.display = "none";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* CLOSE LETTER */
+
+function closeLetter() {
+
+    document.getElementById("letterContainer").style.display = "none";
+
+    document.getElementById("bouquetPage").style.display = "none";
+
+    document.getElementById("intro").style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* SHOW BOUQUET PAGE */
+
+function showBouquet() {
+
+    document.getElementById("letterContainer").style.display = "none";
+
+    document.getElementById("bouquetPage").style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* RETURN TO LETTER */
+
+function backToLetter() {
+
+    document.getElementById("bouquetPage").style.display = "none";
+
+    document.getElementById("letterContainer").style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* FLOATING HEARTS */
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML = "♥";
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize = (12 + Math.random() * 20) + "px";
+
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 10000);
+
+}
+
+setInterval(createHeart, 700);
+
+</script>
+
+</body>
+</html>
